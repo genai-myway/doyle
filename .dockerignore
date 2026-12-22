@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!pyproject.toml
+!agent_service.py
+!agent_skills.py
+!conversation_memory.py
+!email_body.py
+!gmail_workflow.py
+!rag_config.py
+!rag_service.py
+!telegram_service.py
+!tracing.py
+!script.py
+!skills/
+!skills/*.md
