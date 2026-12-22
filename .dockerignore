@@ -13,3 +13,5 @@
 !script.py
 !skills/
 !skills/*.md
+!skills/response-formatting/
+!skills/response-formatting/SKILL.md

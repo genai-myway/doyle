@@ -4,7 +4,9 @@ import json
 import time
 
 from rag_config import ALLOWED_CHAT_ID, WEBHOOK_SECRET
-from telegram_service import send_telegram, upload_telegram_file
+from telegram_service import (
+    normalize_telegram_html, remove_trailing_fact_metadata, send_telegram, upload_telegram_file,
+)
 
 def handle_telegram(event, context):
     headers = {k.lower(): v for k, v in (event.get("headers") or {}).items()}
@@ -41,8 +43,9 @@ def handle_telegram(event, context):
 
         history, revision = load_history(chat_id)
         answer = run_agent(user_text, history)
-        save_turn(chat_id, user_text, answer.answer, history, revision)
-        send_telegram(chat_id, answer.answer, [fact.model_dump() for fact in answer.facts])
+        formatted = normalize_telegram_html(remove_trailing_fact_metadata(answer.answer))
+        save_turn(chat_id, user_text, formatted, history, revision)
+        send_telegram(chat_id, formatted, [fact.model_dump() for fact in answer.facts])
     except Exception as exc:
         send_telegram(chat_id, f"Error: {exc}")
     return {"statusCode": 200, "body": "ok"}
